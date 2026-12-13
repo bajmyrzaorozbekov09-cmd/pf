@@ -1,8 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import './App.css'
+import { useCountUp, usePageMotion, useReveal, useTyping } from './effects'
 
 const WHATSAPP = 'https://wa.me/996706014309'
 const TELEGRAM = 'https://t.me/+996502014309'
+// Положи своё фото в public/profile.jpg — оно появится само
+const PHOTO = '/profile.jpg'
+const NAME = 'Баймырза'
+const YEAR = new Date().getFullYear()
+
+const roles = [
+  'Frontend-разработчик',
+  'React-разработчик',
+  'Делаю веб-приложения',
+  'Создаю браузерные игры',
+]
 
 const projects = [
   {
@@ -73,27 +85,59 @@ function TelegramIcon() {
   )
 }
 
+function Photo() {
+  const [failed, setFailed] = useState(false)
+  return (
+    <div className="photo-zone">
+      <div className="photo-glow" />
+      <div className="photo-wrap">
+        <div className="photo-ring" />
+        <div className="photo">
+          {failed ? (
+            <div className="photo-fallback">Б</div>
+          ) : (
+            <img src={PHOTO} alt={`Фото: ${NAME}`} onError={() => setFailed(true)} />
+          )}
+        </div>
+        <span className="status"><i /> Открыт к работе</span>
+      </div>
+    </div>
+  )
+}
+
+function Stat({ value, suffix = '', label }) {
+  const [ref, n] = useCountUp(value)
+  return (
+    <div ref={ref} className="stat">
+      <strong>{n}{suffix}</strong>
+      <span>{label}</span>
+    </div>
+  )
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const items = document.querySelectorAll('.reveal')
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('shown')),
-      { threshold: 0.12 },
-    )
-    items.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
+  const typed = useTyping(roles)
+  usePageMotion()
+  useReveal()
 
   const close = () => setMenuOpen(false)
 
   return (
-    <div className="page">
+    <div className="site ready">
+      <div className="progress" />
+
+      <div className="bg" aria-hidden="true">
+        <div className="blob b1" />
+        <div className="blob b2" />
+      </div>
+
       <header className="nav">
-        <a href="#top" className="logo" onClick={close}>Б<span>.</span></a>
+        <a href="#top" className="logo" onClick={close}>
+          <span className="logo-mark">Б</span> {NAME}
+        </a>
         <button
-          className="burger"
+          className={`burger${menuOpen ? ' open' : ''}`}
           aria-label="Меню"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((o) => !o)}
@@ -109,38 +153,56 @@ export default function App() {
 
       <main id="top">
         <section className="hero">
-          <p className="eyebrow">Frontend-разработчик · React</p>
-          <h1>
-            Привет, я <em>Баймырза</em>.<br />
-            Делаю сайты и веб-приложения, которыми удобно пользоваться.
-          </h1>
-          <p className="lead">
-            От лендингов до полноценных платформ с авторизацией, базой данных и игрой в реальном времени.
-          </p>
-          <div className="hero-actions">
-            <a className="btn primary" href="#projects">Смотреть проекты</a>
-            <a className="btn" href={WHATSAPP} target="_blank" rel="noreferrer">Написать мне</a>
+          <div className="hero-text">
+            <p className="hello">
+              <span className="wave">👋</span> Привет, меня зовут
+            </p>
+            <h1 className="name" aria-label={NAME}>
+              {NAME.split('').map((ch, i) => (
+                <span key={i} style={{ '--i': i }} aria-hidden="true">{ch}</span>
+              ))}
+            </h1>
+            <p className="role">
+              <span>{typed}</span><i className="caret" />
+            </p>
+            <p className="lead">
+              Делаю сайты и веб-приложения, которыми удобно пользоваться: от лендингов
+              до платформ с авторизацией, базой данных и игрой в реальном времени.
+            </p>
+            <div className="actions">
+              <a className="btn primary" href="#projects">
+                <span>Смотреть проекты</span>
+              </a>
+              <a className="btn ghost" href={WHATSAPP} target="_blank" rel="noreferrer">
+                <span>Написать мне</span>
+              </a>
+            </div>
           </div>
-          <dl className="stats">
-            <div><dt>{projects.length}</dt><dd>проектов</dd></div>
-            <div><dt>React</dt><dd>основной стек</dd></div>
-            <div><dt>Firebase</dt><dd>и Supabase</dd></div>
-          </dl>
+          <Photo />
+        </section>
+
+
+        <section className="stats reveal">
+          <Stat value={projects.length} label="готовых проектов" />
+          <Stat value={12} suffix="+" label="технологий" />
+          <Stat value={100} suffix="%" label="адаптивная вёрстка" />
+          <Stat value={24} suffix="/7" label="на связи" />
         </section>
 
         <section id="projects" className="section">
           <div className="section-head reveal">
+            <span className="kicker">/ работы</span>
             <h2>Проекты</h2>
-            <p>Что я уже сделал</p>
           </div>
           <div className="grid">
-            {projects.map((p) => (
+            {projects.map((p, i) => (
               <a
                 key={p.num}
                 href={p.link}
                 target="_blank"
                 rel="noreferrer"
                 className={`card reveal${p.featured ? ' featured' : ''}`}
+                style={{ '--d': `${(i % 2) * 0.12}s` }}
               >
                 <div className="card-top">
                   <span className="num">{p.num}</span>
@@ -152,7 +214,7 @@ export default function App() {
                   {p.tags.map((t) => <li key={t}>{t}</li>)}
                 </ul>
                 <span className="live">
-                  Открыть проект <span aria-hidden="true">↗</span>
+                  Открыть проект <span className="arrow" aria-hidden="true">↗</span>
                 </span>
               </a>
             ))}
@@ -161,15 +223,21 @@ export default function App() {
 
         <section id="skills" className="section">
           <div className="section-head reveal">
+            <span className="kicker">/ стек</span>
             <h2>Навыки</h2>
-            <p>С чем работаю</p>
           </div>
-          <ul className="skills reveal">
-            {skills.map((s) => <li key={s}>{s}</li>)}
+          <ul className="skills">
+            {skills.map((s, i) => (
+              <li key={s} className="reveal" style={{ '--d': `${i * 0.05}s` }}>
+                {s}
+              </li>
+            ))}
           </ul>
         </section>
 
+
         <section id="contact" className="section contact reveal">
+          <span className="kicker">/ контакты</span>
           <h2>Есть идея для проекта?</h2>
           <p>Напишите — отвечу быстро и обсудим задачу.</p>
           <div className="contact-cards">
@@ -185,7 +253,9 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="footer">© {new Date().getFullYear()} Баймырза</footer>
+      <footer className="footer">
+        © {YEAR} {NAME} · Сделано с React
+      </footer>
     </div>
   )
 }

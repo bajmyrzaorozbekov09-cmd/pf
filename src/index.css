@@ -1,15 +1,21 @@
 :root {
   --bg: #f5ebdc;
+  --bg-2: #efdfc8;
   --surface: #fbf5ec;
   --line: #e3d2bb;
   --text: #6e5a48;
   --head: #2b1d12;
   --accent: #e8671c;
+  --accent-2: #ff9a4d;
   --accent-dark: #b84a0c;
   --accent-soft: #fde3cc;
-  --sans: 'Segoe UI', system-ui, Roboto, sans-serif;
+  --sans: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
+  --px: 0;
+  --py: 0;
+  --scroll: 0;
 
-  font: 17px/1.6 var(--sans);
+  font: 17px/1.65 var(--sans);
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -17,7 +23,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-body { margin: 0; }
 html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3 { color: var(--head); margin: 0; }
+h1, h2, h3 { color: var(--head); margin: 0; font-family: var(--display); }
+::selection { background: var(--accent); color: #fff; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent), var(--accent-dark)); border-radius: 10px; }
