@@ -9,17 +9,43 @@
   --accent-2: #ff9a4d;
   --accent-dark: #b84a0c;
   --accent-soft: #fde3cc;
+  --accent-text: #b84a0c;
+  --warm-border: #f0b98c;
+  --glass: rgba(251, 245, 236, .8);
+  --blob-2: #ffc48a;
+  --contact-bg: #2b1d12;
   --sans: 'Manrope', 'Segoe UI', system-ui, sans-serif;
   --display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
   --px: 0;
   --py: 0;
   --scroll: 0;
 
+  color-scheme: light;
   font: 17px/1.65 var(--sans);
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #16100b;
+  --bg-2: #1e1610;
+  --surface: #211811;
+  --line: #3a2b1f;
+  --text: #c8b4a0;
+  --head: #f6ecdf;
+  --accent: #f07a2e;
+  --accent-soft: #3a2314;
+  --accent-text: #ff9a4d;
+  --warm-border: #6b3a1a;
+  --glass: rgba(33, 24, 17, .82);
+  --blob-2: #7a3a12;
+  --contact-bg: #231912;
+}
+[data-theme='dark'] .blob { opacity: .22; }
+
+html { transition: background-color .3s; }
 
 *, *::before, *::after { box-sizing: border-box; }
 

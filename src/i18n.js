@@ -1,0 +1,220 @@
+// Все тексты сайта на трёх языках.
+// Порядок проектов совпадает с projectLinks ниже.
+
+export const languages = [
+  { code: 'ru', label: 'RU' },
+  { code: 'ky', label: 'KG' },
+  { code: 'en', label: 'EN' },
+]
+
+export const projectLinks = [
+  { num: '01', link: 'https://final-d5125.web.app', featured: true, tags: ['React', 'Firebase', 'Firestore', 'MediaPipe', 'React Router', 'PWA'] },
+  { num: '02', link: '/projects/mafia/', tags: ['React', 'Supabase', 'Realtime', 'Auth'] },
+  { num: '03', link: '/projects/news/', tags: ['React', 'i18n', 'CSS Grid'] },
+  { num: '04', link: '/projects/nexa/', tags: ['React', 'CSS', '@responsive'] },
+  { num: '05', link: '/projects/catalog/', tags: ['React', 'React Router', '@routes'] },
+  { num: '06', link: '/projects/creative/', tags: ['React', 'Framer Motion', 'Lucide'] },
+]
+
+export const skillKeys = [
+  'HTML5', 'CSS3', 'JavaScript', 'React', 'React Router', 'Vite',
+  'Firebase', 'Supabase', '@responsiveLayout', 'Git', 'Framer Motion', 'Figma',
+]
+
+export const t = {
+  ru: {
+    name: 'Баймырза',
+    initial: 'Б',
+    menu: 'Меню',
+    nav: ['Проекты', 'Навыки', 'Контакты'],
+    themeToDark: 'Включить тёмную тему',
+    themeToLight: 'Включить светлую тему',
+    langLabel: 'Язык',
+    hello: 'Привет, меня зовут',
+    roles: ['Frontend-разработчик', 'React-разработчик', 'Делаю веб-приложения', 'Создаю браузерные игры'],
+    lead: 'Делаю сайты и веб-приложения, которыми удобно пользоваться: от лендингов до платформ с авторизацией, базой данных и игрой в реальном времени.',
+    seeProjects: 'Смотреть проекты',
+    writeMe: 'Написать мне',
+    photo: 'Фото',
+    status: 'Открыт к работе',
+    stats: ['готовых проектов', 'технологий', 'адаптивная вёрстка', 'на связи'],
+    worksKicker: '/ работы',
+    projectsTitle: 'Проекты',
+    open: 'Открыть проект',
+    stackKicker: '/ стек',
+    skillsTitle: 'Навыки',
+    contactKicker: '/ контакты',
+    contactTitle: 'Есть идея для проекта?',
+    contactText: 'Напишите — отвечу быстро и обсудим задачу.',
+    footer: 'Сделано с React',
+    words: {
+      responsive: 'Адаптив',
+      routes: 'Динамические маршруты',
+      responsiveLayout: 'Адаптивная вёрстка',
+    },
+    projects: [
+      {
+        title: 'Nexus Battle',
+        type: 'Фитнес-платформа · главный проект',
+        text: 'Соревновательная платформа для тренировок: камера считает упражнения через MediaPipe, игроки бьются в дуэлях, растут в рейтинге и открывают достижения. Есть друзья, профили с фото, админ-панель с 2FA, тёмная и светлая темы, несколько языков и установка как приложение (PWA).',
+      },
+      {
+        title: 'Мафия онлайн',
+        type: 'Многопользовательская игра',
+        text: 'Игра «Мафия» по сети: создаёшь комнату, делишься кодом с друзьями, роли раздаются случайно. Ночные действия, проверки шерифа и голосование днём синхронизируются между игроками в реальном времени.',
+      },
+      {
+        title: 'Новостной портал',
+        type: 'Медиа-сайт',
+        text: 'Сайт новостей с переключением русского и английского языка, бегущей строкой срочных новостей, виджетами погоды, курсов валют и рынков.',
+      },
+      {
+        title: 'Nexa — Creative Studio',
+        type: 'Лендинг агентства',
+        text: 'Сайт креативной студии с фильтром работ по категориям, адаптивным мобильным меню и яркими градиентными карточками.',
+      },
+      {
+        title: 'Каталог товаров',
+        type: 'Многостраничное приложение',
+        text: 'Магазин с несколькими страницами, карточками товаров, отдельной страницей для каждого товара по ссылке и страницей 404.',
+      },
+      {
+        title: 'Creative Portfolio',
+        type: 'Концепт портфолио',
+        text: 'Минималистичный сайт-визитка с плавными появлениями блоков при прокрутке, светящимся фоном и иконками.',
+      },
+    ],
+  },
+
+  ky: {
+    name: 'Баймырза',
+    initial: 'Б',
+    menu: 'Меню',
+    nav: ['Долбоорлор', 'Көндүмдөр', 'Байланыш'],
+    themeToDark: 'Караңгы теманы күйгүзүү',
+    themeToLight: 'Жарык теманы күйгүзүү',
+    langLabel: 'Тил',
+    hello: 'Салам, менин атым',
+    roles: ['Frontend-иштеп чыгуучу', 'React-иштеп чыгуучу', 'Веб-тиркемелерди жасайм', 'Браузер оюндарын түзөм'],
+    lead: 'Колдонууга ыңгайлуу сайттарды жана веб-тиркемелерди жасайм: лендингдерден баштап авторизациясы, маалымат базасы жана реалдуу убакыттагы оюну бар платформаларга чейин.',
+    seeProjects: 'Долбоорлорду көрүү',
+    writeMe: 'Мага жазыңыз',
+    photo: 'Сүрөт',
+    status: 'Жумушка даярмын',
+    stats: ['даяр долбоор', 'технология', 'адаптивдүү верстка', 'байланыштамын'],
+    worksKicker: '/ иштер',
+    projectsTitle: 'Долбоорлор',
+    open: 'Долбоорду ачуу',
+    stackKicker: '/ стек',
+    skillsTitle: 'Көндүмдөр',
+    contactKicker: '/ байланыш',
+    contactTitle: 'Долбоорго идеяңыз барбы?',
+    contactText: 'Жазыңыз — тез жооп берем жана тапшырманы талкуулайбыз.',
+    footer: 'React менен жасалган',
+    words: {
+      responsive: 'Адаптив',
+      routes: 'Динамикалык маршруттар',
+      responsiveLayout: 'Адаптивдүү верстка',
+    },
+    projects: [
+      {
+        title: 'Nexus Battle',
+        type: 'Фитнес-платформа · негизги долбоор',
+        text: 'Машыгуулар үчүн мелдеш платформасы: камера MediaPipe аркылуу көнүгүүлөрдү санайт, оюнчулар дуэлде беттешип, рейтингде көтөрүлүп, жетишкендиктерди ачышат. Достор, сүрөтү бар профилдер, 2FA менен корголгон админ-панель, караңгы жана жарык темалар, бир нече тил жана тиркеме катары орнотуу (PWA) бар.',
+      },
+      {
+        title: 'Мафия онлайн',
+        type: 'Көп оюнчулуу оюн',
+        text: 'Интернет аркылуу «Мафия» оюну: бөлмө түзүп, анын кодун досторуңа жөнөтөсүң, ролдор кокусунан бөлүнөт. Түнкү аракеттер, шерифтин текшерүүсү жана күндүзгү добуш берүү оюнчулардын ортосунда реалдуу убакытта шайкештелет.',
+      },
+      {
+        title: 'Жаңылыктар порталы',
+        type: 'Медиа-сайт',
+        text: 'Орус жана англис тилдерине которулган, шашылыш жаңылыктардын жылма сабы, аба ырайы, валюта курстары жана рыноктордун виджеттери бар жаңылыктар сайты.',
+      },
+      {
+        title: 'Nexa — Creative Studio',
+        type: 'Агенттиктин лендинги',
+        text: 'Иштерди категория боюнча чыпкалоосу, адаптивдүү мобилдик менюсу жана ачык градиенттүү карточкалары бар чыгармачыл студиянын сайты.',
+      },
+      {
+        title: 'Товарлар каталогу',
+        type: 'Көп барактуу тиркеме',
+        text: 'Бир нече барагы, товар карточкалары, ар бир товар үчүн шилтеме боюнча өзүнчө барагы жана 404 барагы бар дүкөн.',
+      },
+      {
+        title: 'Creative Portfolio',
+        type: 'Портфолио концепциясы',
+        text: 'Сыдырганда блоктору акырындап пайда болгон, жаркыраган фону жана иконкалары бар минималисттик сайт-визитка.',
+      },
+    ],
+  },
+
+  en: {
+    name: 'Baimyrza',
+    initial: 'B',
+    menu: 'Menu',
+    nav: ['Projects', 'Skills', 'Contact'],
+    themeToDark: 'Switch to dark theme',
+    themeToLight: 'Switch to light theme',
+    langLabel: 'Language',
+    hello: 'Hi, my name is',
+    roles: ['Frontend Developer', 'React Developer', 'I build web apps', 'I make browser games'],
+    lead: 'I build websites and web apps that are easy to use: from landing pages to platforms with sign-in, a database and real-time games.',
+    seeProjects: 'View projects',
+    writeMe: 'Message me',
+    photo: 'Photo',
+    status: 'Open to work',
+    stats: ['finished projects', 'technologies', 'responsive layout', 'available'],
+    worksKicker: '/ work',
+    projectsTitle: 'Projects',
+    open: 'Open project',
+    stackKicker: '/ stack',
+    skillsTitle: 'Skills',
+    contactKicker: '/ contact',
+    contactTitle: 'Have a project idea?',
+    contactText: "Message me — I'll reply quickly and we'll talk it through.",
+    footer: 'Made with React',
+    words: {
+      responsive: 'Responsive',
+      routes: 'Dynamic routes',
+      responsiveLayout: 'Responsive design',
+    },
+    projects: [
+      {
+        title: 'Nexus Battle',
+        type: 'Fitness platform · main project',
+        text: 'A competitive workout platform: the camera counts exercises with MediaPipe, players fight in duels, climb the leaderboard and unlock achievements. It has friends, profiles with photos, an admin panel with 2FA, dark and light themes, several languages and install-as-app support (PWA).',
+      },
+      {
+        title: 'Mafia Online',
+        type: 'Multiplayer game',
+        text: 'The Mafia party game, played online: create a room, share the code with friends, and roles are dealt at random. Night actions, sheriff checks and daytime voting stay in sync between players in real time.',
+      },
+      {
+        title: 'News Portal',
+        type: 'Media website',
+        text: 'A news site with Russian and English versions, a breaking-news ticker, and weather, currency and market widgets.',
+      },
+      {
+        title: 'Nexa — Creative Studio',
+        type: 'Agency landing page',
+        text: 'A creative studio website with work filtered by category, a responsive mobile menu and bright gradient cards.',
+      },
+      {
+        title: 'Product Catalog',
+        type: 'Multi-page app',
+        text: 'A shop with several pages, product cards, its own page for every product by link, and a 404 page.',
+      },
+      {
+        title: 'Creative Portfolio',
+        type: 'Portfolio concept',
+        text: 'A minimalist personal site with smooth on-scroll reveals, a glowing background and icons.',
+      },
+    ],
+  },
+}
+
+// '@key' → перевод из words, остальное как есть
+export const word = (dict, value) =>
+  value.startsWith('@') ? dict.words[value.slice(1)] : value
