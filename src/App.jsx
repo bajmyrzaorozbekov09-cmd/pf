@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import { useCountUp, usePageMotion, useReveal, useTyping } from './effects'
+import { useCountUp, usePage, usePageMotion, useReveal, useTyping } from './effects'
 import { languages, projectLinks, skillKeys, t, word } from './i18n'
 
 const WHATSAPP = 'https://wa.me/996706014309'
@@ -89,8 +89,21 @@ export default function App() {
     document.documentElement.dataset.theme = theme
     save('theme', theme)
   }, [theme])
-  usePageMotion()
-  useReveal()
+  const page = usePage()
+  usePageMotion(page)
+  useReveal(page)
+
+  const navItems = [
+    ['home', d.home],
+    ['projects', d.nav[0]],
+    ['skills', d.nav[1]],
+    ['contact', d.nav[2]],
+  ]
+  const title = navItems.find(([key]) => key === page)[1]
+
+  useEffect(() => {
+    document.title = page === 'home' ? `${d.name} — ${d.roles[0]}` : `${title} — ${d.name}`
+  }, [page, title, d])
 
   const close = () => setMenuOpen(false)
 
@@ -104,7 +117,7 @@ export default function App() {
       </div>
 
       <header className="nav">
-        <a href="#top" className="logo" onClick={close}>
+        <a href="#/" className="logo" onClick={close}>
           <span className="logo-mark">{d.initial}</span> <span className="logo-name">{d.name}</span>
         </a>
         <div className="controls">
@@ -138,13 +151,22 @@ export default function App() {
         </button>
         </div>
         <nav className={menuOpen ? 'links open' : 'links'}>
-          <a href="#projects" onClick={close}>{d.nav[0]}</a>
-          <a href="#skills" onClick={close}>{d.nav[1]}</a>
-          <a href="#contact" onClick={close}>{d.nav[2]}</a>
+          {navItems.map(([key, label]) => (
+            <a
+              key={key}
+              href={key === 'home' ? '#/' : `#/${key}`}
+              className={key === page ? 'active' : ''}
+              aria-current={key === page ? 'page' : undefined}
+              onClick={close}
+            >
+              {label}
+            </a>
+          ))}
         </nav>
       </header>
 
-      <main id="top">
+      <main key={page} className="page">
+        {page === 'home' && (<>
         <section className="hero">
           <div className="hero-text">
             <p className="hello">
@@ -162,7 +184,7 @@ export default function App() {
               {d.lead}
             </p>
             <div className="actions">
-              <a className="btn primary" href="#projects">
+              <a className="btn primary" href="#/projects">
                 <span>{d.seeProjects}</span>
               </a>
               <a className="btn ghost" href={WHATSAPP} target="_blank" rel="noreferrer">
@@ -180,11 +202,13 @@ export default function App() {
           <Stat value={100} suffix="%" label={d.stats[2]} />
           <Stat value={24} suffix="/7" label={d.stats[3]} />
         </section>
+        </>)}
 
-        <section id="projects" className="section">
+        {page === 'projects' && (
+        <section className="section">
           <div className="section-head reveal">
             <span className="kicker">{d.worksKicker}</span>
-            <h2>{d.projectsTitle}</h2>
+            <h1>{d.projectsTitle}</h1>
           </div>
           <div className="grid">
             {projectLinks.map((p, i) => (
@@ -200,7 +224,7 @@ export default function App() {
                   <span className="num">{p.num}</span>
                   <span className="type">{d.projects[i].type}</span>
                 </div>
-                <h3>{d.projects[i].title}</h3>
+                <h2>{d.projects[i].title}</h2>
                 <p>{d.projects[i].text}</p>
                 <ul className="tags">
                   {p.tags.map((tag) => <li key={tag}>{word(d, tag)}</li>)}
@@ -212,11 +236,13 @@ export default function App() {
             ))}
           </div>
         </section>
+        )}
 
-        <section id="skills" className="section">
+        {page === 'skills' && (
+        <section className="section">
           <div className="section-head reveal">
             <span className="kicker">{d.stackKicker}</span>
-            <h2>{d.skillsTitle}</h2>
+            <h1>{d.skillsTitle}</h1>
           </div>
           <ul className="skills">
             {skillKeys.map((s, i) => (
@@ -226,11 +252,12 @@ export default function App() {
             ))}
           </ul>
         </section>
+        )}
 
-
-        <section id="contact" className="section contact reveal">
+        {page === 'contact' && (
+        <section className="section contact reveal">
           <span className="kicker">{d.contactKicker}</span>
-          <h2>{d.contactTitle}</h2>
+          <h1>{d.contactTitle}</h1>
           <p>{d.contactText}</p>
           <div className="contact-cards">
             <a className="contact-card wa" href={WHATSAPP} target="_blank" rel="noreferrer">
@@ -243,6 +270,7 @@ export default function App() {
             </a>
           </div>
         </section>
+        )}
       </main>
 
       <footer className="footer">

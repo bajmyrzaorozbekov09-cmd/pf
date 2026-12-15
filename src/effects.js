@@ -1,10 +1,30 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 export const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/* Текущая страница из адреса: #/projects, #/skills, #/contact, иначе главная */
+const pages = ['projects', 'skills', 'contact']
+const readPage = () => {
+  const key = window.location.hash.replace(/^#\/?/, '')
+  return pages.includes(key) ? key : 'home'
+}
+
+export function usePage() {
+  const [page, setPage] = useState(readPage)
+  useEffect(() => {
+    const onChange = () => setPage(readPage())
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [page])
+  return page
+}
+
 /* Появление блоков при прокрутке */
-export function useReveal() {
+export function useReveal(page) {
   useEffect(() => {
     const items = document.querySelectorAll('.reveal')
     const observer = new IntersectionObserver(
@@ -19,11 +39,11 @@ export function useReveal() {
     )
     items.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [])
+  }, [page])
 }
 
 /* Полоса прогресса прокрутки */
-export function usePageMotion() {
+export function usePageMotion(page) {
   useEffect(() => {
     const root = document.documentElement
     const onScroll = () => {
@@ -35,7 +55,7 @@ export function usePageMotion() {
     return () => {
       window.removeEventListener('scroll', onScroll)
     }
-  }, [])
+  }, [page])
 }
 
 /* Печатающийся текст */
