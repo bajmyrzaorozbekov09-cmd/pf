@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import { useCountUp, usePage, usePageMotion, useReveal, useTyping } from './effects'
+import Resume from './Resume'
 import { languages, projectLinks, skillKeys, t, word } from './i18n'
 
 const WHATSAPP = 'https://wa.me/996706014309'
@@ -97,6 +98,7 @@ export default function App() {
     ['home', d.home],
     ['projects', d.nav[0]],
     ['skills', d.nav[1]],
+    ['resume', d.resume.title],
     ['contact', d.nav[2]],
   ]
   const title = navItems.find(([key]) => key === page)[1]
@@ -253,6 +255,8 @@ export default function App() {
           </ul>
         </section>
         )}
+
+        {page === 'resume' && <Resume d={d} whatsapp={WHATSAPP} telegram={TELEGRAM} />}
 
         {page === 'contact' && (
         <section className="section contact reveal">

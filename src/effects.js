@@ -4,7 +4,7 @@ export const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /* Текущая страница из адреса: #/projects, #/skills, #/contact, иначе главная */
-const pages = ['projects', 'skills', 'contact']
+const pages = ['projects', 'skills', 'resume', 'contact']
 const readPage = () => {
   const key = window.location.hash.replace(/^#\/?/, '')
   return pages.includes(key) ? key : 'home'
