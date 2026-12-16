@@ -259,7 +259,16 @@ export default function App() {
         </section>
         )}
 
-        {page === 'resume' && <Resume d={d} whatsapp={WHATSAPP} telegram={TELEGRAM} />}
+        {page === 'resume' && (
+          <Resume
+            lang={lang}
+            photo={PHOTO}
+            photoAlt={`${d.photo}: ${d.name}`}
+            kicker={d.resume.kicker}
+            whatsapp={WHATSAPP}
+            telegram={TELEGRAM}
+          />
+        )}
 
         {page === 'contact' && (
         <section className="section contact reveal">
