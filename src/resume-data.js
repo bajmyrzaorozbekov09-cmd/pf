@@ -21,6 +21,7 @@ export const resume = {
     profile: 'Начинающий Frontend-разработчик. Изучаю HTML, CSS, JavaScript и React. Умею создавать современные и адаптивные веб-сайты, работать с интерфейсами и разрабатывать небольшие проекты. Постоянно развиваю свои навыки, изучаю новые технологии и стремлюсь стать профессиональным Frontend-разработчиком.',
     projectsTitle: 'Мои проекты',
     projects: [
+      { title: 'Nexus Battle', text: 'Соревновательная фитнес-платформа. Мой главный проект.', points: ['Подсчёт упражнений через камеру', 'Дуэли, рейтинг и достижения', 'React, Firebase, MediaPipe'] },
       { title: 'To-Do List', text: 'Разработка приложения для управления задачами.', points: ['Добавление и удаление задач', 'Работа с интерфейсом', web] },
       { title: 'Calculator', text: 'Создание калькулятора.', points: ['Выполнение математических операций', 'Разработка интерактивного интерфейса', web] },
       { title: 'Ura Website', text: 'Создание и публикация веб-сайта.', points: ['Разработка дизайна', 'Работа с HTML, CSS и React'] },
@@ -46,6 +47,7 @@ export const resume = {
     profile: 'Башталгыч Frontend-иштеп чыгуучумун. HTML, CSS, JavaScript жана React үйрөнүп жатам. Заманбап жана адаптивдүү веб-сайттарды түзүп, интерфейстер менен иштеп, чакан долбоорлорду жасай алам. Көндүмдөрүмдү дайыма өркүндөтүп, жаңы технологияларды үйрөнүп, кесипкөй Frontend-иштеп чыгуучу болууга умтулам.',
     projectsTitle: 'Менин долбоорлорум',
     projects: [
+      { title: 'Nexus Battle', text: 'Мелдеш фитнес-платформасы. Менин негизги долбоорум.', points: ['Көнүгүүлөрдү камера аркылуу саноо', 'Дуэлдер, рейтинг жана жетишкендиктер', 'React, Firebase, MediaPipe'] },
       { title: 'To-Do List', text: 'Тапшырмаларды башкаруу үчүн тиркеме.', points: ['Тапшырмаларды кошуу жана өчүрүү', 'Интерфейс менен иштөө', web] },
       { title: 'Calculator', text: 'Калькулятор түзүү.', points: ['Математикалык амалдарды аткаруу', 'Интерактивдүү интерфейсти иштеп чыгуу', web] },
       { title: 'Ura Website', text: 'Веб-сайтты түзүү жана жарыялоо.', points: ['Дизайнды иштеп чыгуу', 'HTML, CSS жана React менен иштөө'] },
@@ -71,6 +73,7 @@ export const resume = {
     profile: 'Junior Frontend Developer. I am learning HTML, CSS, JavaScript and React. I can create modern, responsive websites, work with interfaces and develop small projects. I keep improving my skills, learning new technologies and working towards becoming a professional Frontend Developer.',
     projectsTitle: 'My projects',
     projects: [
+      { title: 'Nexus Battle', text: 'A competitive fitness platform. My main project.', points: ['Counting exercises with the camera', 'Duels, leaderboard and achievements', 'React, Firebase, MediaPipe'] },
       { title: 'To-Do List', text: 'An app for managing tasks.', points: ['Adding and deleting tasks', 'Interface work', web] },
       { title: 'Calculator', text: 'A calculator app.', points: ['Mathematical operations', 'Interactive interface', web] },
       { title: 'Ura Website', text: 'A website, built and published.', points: ['Design', 'HTML, CSS and React'] },

@@ -203,7 +203,7 @@ export default function App() {
 
         <section className="stats reveal">
           <Stat value={projectLinks.length} label={d.stats[0]} />
-          <Stat value={12} suffix="+" label={d.stats[1]} />
+          <Stat value={skillKeys.length} label={d.stats[1]} />
           <Stat value={100} suffix="%" label={d.stats[2]} />
           <Stat value={24} suffix="/7" label={d.stats[3]} />
         </section>

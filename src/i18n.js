@@ -14,11 +14,14 @@ export const projectLinks = [
   { num: '04', link: '/projects/nexa/', tags: ['React', 'CSS', '@responsive'] },
   { num: '05', link: '/projects/catalog/', tags: ['React', 'React Router', '@routes'] },
   { num: '06', link: '/projects/creative/', tags: ['React', 'Framer Motion', 'Lucide'] },
+  { num: '07', link: '/projects/todo/', tags: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'] },
+  { num: '08', link: '/projects/calculator/', tags: ['React', 'JavaScript', 'CSS'] },
+  { num: '09', link: 'https://ura-lyart.vercel.app', tags: ['React', 'CSS', 'Vercel'] },
 ]
 
 export const skillKeys = [
   'HTML5', 'CSS3', 'JavaScript', 'React', 'React Router', 'Vite',
-  'Firebase', 'Supabase', '@responsiveLayout', 'Git', 'Framer Motion', 'Figma',
+  'Firebase', 'Supabase', '@responsiveLayout', 'Git', 'GitHub', 'Vercel', '@api', 'Framer Motion', 'Figma',
 ]
 
 export const t = {
@@ -50,6 +53,7 @@ export const t = {
     contactText: 'Напишите — отвечу быстро и обсудим задачу.',
     footer: 'Сделано с React',
     words: {
+      api: 'Работа с API',
       responsive: 'Адаптив',
       routes: 'Динамические маршруты',
       responsiveLayout: 'Адаптивная вёрстка',
@@ -85,6 +89,21 @@ export const t = {
         type: 'Концепт портфолио',
         text: 'Минималистичный сайт-визитка с плавными появлениями блоков при прокрутке, светящимся фоном и иконками.',
       },
+      {
+        title: 'To-Do List',
+        type: 'Приложение для задач',
+        text: 'Список дел: добавляешь задачу, отмечаешь важные красным и удаляешь выполненные.',
+      },
+      {
+        title: 'Calculator',
+        type: 'Мини-проект',
+        text: 'Калькулятор с кнопками: сложение, вычитание, умножение и деление, сброс и сообщение об ошибке при неверном вводе.',
+      },
+      {
+        title: 'Ura — крестики-нолики',
+        type: 'Браузерная игра',
+        text: 'Игра для двоих на одном экране: сайт показывает, чей сейчас ход, и позволяет начать заново. Опубликована на Vercel.',
+      },
     ],
   },
 
@@ -116,6 +135,7 @@ export const t = {
     contactText: 'Жазыңыз — тез жооп берем жана тапшырманы талкуулайбыз.',
     footer: 'React менен жасалган',
     words: {
+      api: 'API менен иштөө',
       responsive: 'Адаптив',
       routes: 'Динамикалык маршруттар',
       responsiveLayout: 'Адаптивдүү верстка',
@@ -151,6 +171,21 @@ export const t = {
         type: 'Портфолио концепциясы',
         text: 'Сыдырганда блоктору акырындап пайда болгон, жаркыраган фону жана иконкалары бар минималисттик сайт-визитка.',
       },
+      {
+        title: 'To-Do List',
+        type: 'Тапшырмалар тиркемеси',
+        text: 'Иштердин тизмеси: тапшырма кошосуң, маанилүүлөрүн кызыл менен белгилейсиң жана бүткөндөрүн өчүрөсүң.',
+      },
+      {
+        title: 'Calculator',
+        type: 'Чакан долбоор',
+        text: 'Баскычтары бар калькулятор: кошуу, кемитүү, көбөйтүү жана бөлүү, тазалоо жана туура эмес киргизүүдө ката жөнүндө билдирүү.',
+      },
+      {
+        title: 'Ura — крестики-нолики',
+        type: 'Браузер оюну',
+        text: 'Бир экранда эки кишилик оюн: сайт азыр кимдин кезеги экенин көрсөтөт жана кайра баштоого мүмкүндүк берет. Vercel’де жарыяланган.',
+      },
     ],
   },
 
@@ -182,6 +217,7 @@ export const t = {
     contactText: "Message me — I'll reply quickly and we'll talk it through.",
     footer: 'Made with React',
     words: {
+      api: 'Working with APIs',
       responsive: 'Responsive',
       routes: 'Dynamic routes',
       responsiveLayout: 'Responsive design',
@@ -216,6 +252,21 @@ export const t = {
         title: 'Creative Portfolio',
         type: 'Portfolio concept',
         text: 'A minimalist personal site with smooth on-scroll reveals, a glowing background and icons.',
+      },
+      {
+        title: 'To-Do List',
+        type: 'Task app',
+        text: 'A to-do list: add a task, mark important ones in red and delete the ones you have finished.',
+      },
+      {
+        title: 'Calculator',
+        type: 'Mini project',
+        text: 'A button calculator: addition, subtraction, multiplication and division, a clear button and an error message for invalid input.',
+      },
+      {
+        title: 'Ura — Tic-Tac-Toe',
+        type: 'Browser game',
+        text: 'A game for two on one screen: the site shows whose turn it is and lets you start over. Published on Vercel.',
       },
     ],
   },
