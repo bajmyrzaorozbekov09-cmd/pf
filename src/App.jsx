@@ -189,6 +189,9 @@ export default function App() {
               <a className="btn primary" href="#/projects">
                 <span>{d.seeProjects}</span>
               </a>
+              <a className="btn ghost" href="#/resume">
+                <span>{d.resume.title}</span>
+              </a>
               <a className="btn ghost" href={WHATSAPP} target="_blank" rel="noreferrer">
                 <span>{d.writeMe}</span>
               </a>
