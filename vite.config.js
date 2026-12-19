@@ -22,4 +22,9 @@ function serveProjects() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), serveProjects()],
+  // Чтобы сайт открывался и на старых телефонах
+  build: {
+    target: ['chrome64', 'safari12', 'firefox67'],
+    cssTarget: ['chrome64', 'safari12', 'firefox67'],
+  },
 })

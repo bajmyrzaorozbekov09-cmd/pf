@@ -12,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <script>
       try {
         var s = localStorage.getItem('theme');
@@ -22,7 +22,19 @@
     <title>Баймырза — Frontend-разработчик</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Видно, только если сайт не загрузился за 4 секунды -->
+      <style>
+        .fallback { max-width: 420px; margin: 20vh auto 0; padding: 0 24px; font: 18px/1.6 sans-serif; text-align: center; opacity: 0; animation: fallback .3s 4s forwards; }
+        .fallback a { color: #c4520f; }
+        @keyframes fallback { to { opacity: 1; } }
+      </style>
+      <div class="fallback">
+        <p><b>Баймырза — Frontend-разработчик</b></p>
+        <p>Сайт загружается. Если он не открылся, обновите страницу или браузер.</p>
+        <p><a href="https://wa.me/996706014309">WhatsApp</a> · <a href="https://t.me/+996502014309">Telegram</a> · <a href="/Resume_Orozbekov_Baimyrza.pdf">Резюме (PDF)</a></p>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

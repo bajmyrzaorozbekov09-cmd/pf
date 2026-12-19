@@ -18,7 +18,10 @@ export function usePage() {
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
   useLayoutEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    const root = document.documentElement
+    root.style.scrollBehavior = 'auto'
+    window.scrollTo(0, 0)
+    root.style.scrollBehavior = ''
   }, [page])
   return page
 }
